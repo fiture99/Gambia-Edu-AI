@@ -1,14 +1,23 @@
+import { useEffect, useState } from "react";
 import Layout from "@/components/layout/Layout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Plus, Users, BookOpen, BrainCircuit, ArrowRight, FileText, PenTool } from "lucide-react";
 import { Link } from "wouter";
-import { RECENT_ACTIVITY, QUIZZES } from "@/lib/mockData";
+import { RECENT_ACTIVITY } from "@/lib/mockData";
+import { getQuizzes, Quiz } from "@/lib/quizStore";
 import { cn } from "@/lib/utils";
 import generatedImage from '@assets/generated_images/minimalist_education_illustration_with_books_and_mobile_phone.png';
 
 export default function Home() {
+  const [quizzes, setQuizzes] = useState<Quiz[]>([]);
+
+  useEffect(() => {
+    // Load quizzes from our store (which merges local + mock)
+    setQuizzes(getQuizzes());
+  }, []);
+
   return (
     <Layout headerTitle="Dashboard" headerSubtitle="Welcome back, Teacher">
       {/* Hero / Welcome Section */}
@@ -111,7 +120,7 @@ export default function Home() {
           </div>
 
           <div className="space-y-3">
-            {QUIZZES.slice(0, 3).map((quiz) => (
+            {quizzes.slice(0, 3).map((quiz) => (
               <Link key={quiz.id} href={`/quiz/${quiz.id}`}>
                 <div className="group flex flex-col p-4 bg-card rounded-lg border border-border shadow-sm hover:border-primary/50 hover:shadow-md transition-all cursor-pointer">
                   <div className="flex justify-between items-start mb-2">
@@ -128,7 +137,7 @@ export default function Home() {
                   <div className="flex items-center justify-between mt-2 pt-2 border-t border-dashed border-border">
                     <span className="text-xs text-muted-foreground">{quiz.date}</span>
                     <div className="flex items-center text-xs font-medium text-primary">
-                      {quiz.status === 'Completed' ? 'View Results' : 'Mark Quiz'} 
+                      {quiz.status === 'Completed' ? 'View Results' : 'View Details'} 
                       <ArrowRight className="ml-1 h-3 w-3" />
                     </div>
                   </div>

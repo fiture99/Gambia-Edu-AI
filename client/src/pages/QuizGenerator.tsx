@@ -12,9 +12,14 @@ import { MOCK_QUESTIONS_BY_SUBJECT } from "@/lib/mockDataQuestions";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
 
+import { saveQuiz } from "@/lib/quizStore";
+import { format } from "date-fns";
+
 export default function QuizGenerator() {
   const [step, setStep] = useState<"config" | "generating" | "review">("config");
   const [subject, setSubject] = useState(SUBJECTS[0]);
+  const [grade, setGrade] = useState(GRADES[2]);
+  const [topic, setTopic] = useState("");
   const [generatedQuestions, setGeneratedQuestions] = useState(MOCK_QUIZ_QUESTIONS);
   const { toast } = useToast();
   const [, setLocation] = useLocation();
@@ -37,11 +42,22 @@ export default function QuizGenerator() {
   };
 
   const handleSave = () => {
+    const newQuizId = saveQuiz({
+      title: topic || `${subject} Quiz`,
+      subject: subject,
+      grade: grade,
+      date: format(new Date(), "yyyy-MM-dd"),
+      status: "Active",
+      avgScore: 0,
+      questions: generatedQuestions
+    });
+
     toast({
       title: "Quiz Saved & Published",
-      description: "Students can now access this quiz.",
+      description: "Redirecting to quiz details...",
     });
-    setLocation("/");
+    
+    setLocation(`/quiz/${newQuizId}`);
   };
 
   return (
@@ -73,7 +89,7 @@ export default function QuizGenerator() {
 
             <div className="space-y-2">
               <Label>Grade Level</Label>
-              <Select defaultValue={GRADES[2]}>
+              <Select value={grade} onValueChange={setGrade}>
                 <SelectTrigger>
                   <SelectValue placeholder="Select grade" />
                 </SelectTrigger>
@@ -85,7 +101,11 @@ export default function QuizGenerator() {
 
             <div className="space-y-2">
               <Label>Topic / Keywords</Label>
-              <Input placeholder="e.g. Photosynthesis, Fractions, African History" />
+              <Input 
+                placeholder="e.g. Photosynthesis, Fractions, African History" 
+                value={topic}
+                onChange={(e) => setTopic(e.target.value)}
+              />
               <p className="text-xs text-muted-foreground">The AI will generate questions based on these keywords.</p>
             </div>
 

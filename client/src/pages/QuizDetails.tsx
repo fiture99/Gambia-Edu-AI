@@ -4,12 +4,23 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Link, useLocation } from "wouter";
 import { ArrowLeft, Users, Clock, Award, Play } from "lucide-react";
-import { QUIZZES } from "@/lib/mockData";
+import { getQuizById } from "@/lib/quizStore";
 
 export default function QuizDetails({ params }: { params: { id: string } }) {
   const quizId = parseInt(params.id);
-  const quiz = QUIZZES.find(q => q.id === quizId) || QUIZZES[0];
+  const quiz = getQuizById(quizId);
   const [, setLocation] = useLocation();
+
+  if (!quiz) {
+    return (
+      <Layout>
+        <div className="flex flex-col items-center justify-center min-h-[50vh]">
+          <h2 className="text-xl font-bold mb-2">Quiz Not Found</h2>
+          <Button onClick={() => setLocation("/")}>Go Home</Button>
+        </div>
+      </Layout>
+    )
+  }
 
   return (
     <Layout hideHeader>
@@ -39,7 +50,9 @@ export default function QuizDetails({ params }: { params: { id: string } }) {
                 <div className="flex items-center justify-center mb-1 text-muted-foreground">
                   <Users className="h-4 w-4 mr-1" />
                 </div>
-                <div className="text-2xl font-bold">24</div>
+                <div className="text-2xl font-bold">
+                  {quiz.status === 'Active' ? '0' : '24'}
+                </div>
                 <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Submitted</div>
               </div>
               <div className="text-center">
@@ -71,7 +84,7 @@ export default function QuizDetails({ params }: { params: { id: string } }) {
                      Start Marking
                   </span>
                   <Badge variant="secondary" className="group-hover:bg-background">
-                     12 Pending
+                     {quiz.status === 'Active' ? '0 Pending' : '12 Pending'}
                   </Badge>
                 </Button>
               </Link>
@@ -84,42 +97,47 @@ export default function QuizDetails({ params }: { params: { id: string } }) {
               </Button>
             </div>
           </div>
+          
+          {/* If new quiz, show questions list instead of stats */}
+          {quiz.status === 'Active' && quiz.questions && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">Quiz Questions</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                 {quiz.questions.map((q: any, i: number) => (
+                   <div key={i} className="space-y-1 pb-3 border-b last:border-0">
+                     <div className="flex justify-between text-sm font-medium">
+                       <span>{i+1}. {q.question}</span>
+                       <span className="text-muted-foreground">{q.points} pts</span>
+                     </div>
+                     <p className="text-xs text-muted-foreground">Answer: {q.correctAnswer}</p>
+                   </div>
+                 ))}
+              </CardContent>
+            </Card>
+          )}
 
-          {/* Performance Breakdown Placeholder */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-base">Question Breakdown</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-               <div className="space-y-2">
-                 <div className="flex justify-between text-sm">
-                   <span>Q1. Algebra Basics</span>
-                   <span className="text-green-600 font-bold">92% Correct</span>
+          {/* Performance Breakdown Placeholder (only for old quizzes) */}
+          {quiz.status !== 'Active' && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">Question Breakdown</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                 <div className="space-y-2">
+                   <div className="flex justify-between text-sm">
+                     <span>Q1. Algebra Basics</span>
+                     <span className="text-green-600 font-bold">92% Correct</span>
+                   </div>
+                   <div className="h-2 w-full bg-muted rounded-full overflow-hidden">
+                     <div className="h-full bg-green-500 w-[92%]" />
+                   </div>
                  </div>
-                 <div className="h-2 w-full bg-muted rounded-full overflow-hidden">
-                   <div className="h-full bg-green-500 w-[92%]" />
-                 </div>
-               </div>
-               <div className="space-y-2">
-                 <div className="flex justify-between text-sm">
-                   <span>Q2. Word Problem</span>
-                   <span className="text-yellow-600 font-bold">65% Correct</span>
-                 </div>
-                 <div className="h-2 w-full bg-muted rounded-full overflow-hidden">
-                   <div className="h-full bg-yellow-500 w-[65%]" />
-                 </div>
-               </div>
-               <div className="space-y-2">
-                 <div className="flex justify-between text-sm">
-                   <span>Q3. Advanced Equation</span>
-                   <span className="text-red-600 font-bold">45% Correct</span>
-                 </div>
-                 <div className="h-2 w-full bg-muted rounded-full overflow-hidden">
-                   <div className="h-full bg-red-500 w-[45%]" />
-                 </div>
-               </div>
-            </CardContent>
-          </Card>
+                 {/* ... other stats ... */}
+              </CardContent>
+            </Card>
+          )}
         </div>
       </div>
     </Layout>
