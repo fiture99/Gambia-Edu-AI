@@ -80,9 +80,11 @@ export default function Analytics() {
             <div className="flex -space-x-2 overflow-hidden">
                {STUDENTS.slice(3, 5).map(s => (
                  <Link key={s.id} href={`/student/${s.id}`}>
-                   <Avatar className="border-2 border-background ring-2 ring-orange-100 cursor-pointer hover:scale-110 transition-transform">
-                     <AvatarFallback className="bg-orange-100 text-orange-700 font-bold text-xs">{s.avatar}</AvatarFallback>
-                   </Avatar>
+                   <span className="cursor-pointer hover:scale-110 transition-transform block">
+                     <Avatar className="border-2 border-background ring-2 ring-orange-100">
+                       <AvatarFallback className="bg-orange-100 text-orange-700 font-bold text-xs">{s.avatar}</AvatarFallback>
+                     </Avatar>
+                   </span>
                  </Link>
                ))}
             </div>
