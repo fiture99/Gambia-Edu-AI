@@ -42,7 +42,20 @@ export const RECENT_ACTIVITY = [
   { id: 3, type: "alert", text: "3 students missed 'Science' homework", time: "5h ago" },
 ];
 
-export const SUBJECTS = ["Mathematics", "Science", "English", "Social Studies", "History"];
+export const SUBJECTS = [
+  "Mathematics", 
+  "English Language", 
+  "Biology", 
+  "Chemistry", 
+  "Physics", 
+  "Economics", 
+  "Geography", 
+  "Government", 
+  "Agric Science", 
+  "Visual Arts", 
+  "Home Management", 
+  "ICT"
+];
 export const GRADES = ["Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"];
 
 export const MOCK_QUIZ_QUESTIONS = [
