@@ -4,7 +4,8 @@ import { STUDENTS } from "@/lib/mockData";
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, LineChart, Line } from "recharts";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { TrendingUp, TrendingDown, AlertCircle } from "lucide-react";
+import { TrendingUp, TrendingDown, AlertCircle, ChevronRight } from "lucide-react";
+import { Link } from "wouter";
 
 const DATA = [
   { name: 'Wk 1', score: 65 },
@@ -78,9 +79,11 @@ export default function Analytics() {
             </p>
             <div className="flex -space-x-2 overflow-hidden">
                {STUDENTS.slice(3, 5).map(s => (
-                 <Avatar key={s.id} className="border-2 border-background ring-2 ring-orange-100">
-                   <AvatarFallback className="bg-orange-100 text-orange-700 font-bold text-xs">{s.avatar}</AvatarFallback>
-                 </Avatar>
+                 <Link key={s.id} href={`/student/${s.id}`}>
+                   <Avatar className="border-2 border-background ring-2 ring-orange-100 cursor-pointer hover:scale-110 transition-transform">
+                     <AvatarFallback className="bg-orange-100 text-orange-700 font-bold text-xs">{s.avatar}</AvatarFallback>
+                   </Avatar>
+                 </Link>
                ))}
             </div>
           </CardContent>
@@ -95,25 +98,28 @@ export default function Analytics() {
             <ScrollArea className="h-[300px]">
               <div className="divide-y divide-border">
                 {STUDENTS.map((student) => (
-                  <div key={student.id} className="flex items-center justify-between p-4 hover:bg-muted/30 transition-colors">
-                    <div className="flex items-center gap-3">
-                      <Avatar className="h-9 w-9">
-                        <AvatarFallback className="bg-primary/10 text-primary text-xs font-bold">
-                          {student.avatar}
-                        </AvatarFallback>
-                      </Avatar>
-                      <div>
-                        <p className="text-sm font-medium leading-none">{student.name}</p>
-                        <p className="text-xs text-muted-foreground mt-1">Attendance: {student.attendance}</p>
+                  <Link key={student.id} href={`/student/${student.id}`}>
+                    <div className="flex items-center justify-between p-4 hover:bg-muted/30 transition-colors cursor-pointer group">
+                      <div className="flex items-center gap-3">
+                        <Avatar className="h-9 w-9">
+                          <AvatarFallback className="bg-primary/10 text-primary text-xs font-bold">
+                            {student.avatar}
+                          </AvatarFallback>
+                        </Avatar>
+                        <div>
+                          <p className="text-sm font-medium leading-none group-hover:text-primary transition-colors">{student.name}</p>
+                          <p className="text-xs text-muted-foreground mt-1">Attendance: {student.attendance}</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <div className="text-right">
+                          <span className="block font-bold text-foreground">{student.grade}</span>
+                          <span className="text-[10px] text-muted-foreground">Overall</span>
+                        </div>
+                        <ChevronRight className="h-4 w-4 text-muted-foreground" />
                       </div>
                     </div>
-                    <div className="flex items-center gap-3">
-                      <div className="text-right">
-                        <span className="block font-bold text-foreground">{student.grade}</span>
-                        <span className="text-[10px] text-muted-foreground">Overall</span>
-                      </div>
-                    </div>
-                  </div>
+                  </Link>
                 ))}
               </div>
             </ScrollArea>

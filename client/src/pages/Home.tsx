@@ -112,7 +112,7 @@ export default function Home() {
 
           <div className="space-y-3">
             {QUIZZES.slice(0, 3).map((quiz) => (
-              <Link key={quiz.id} href={`/marking/${quiz.id}`}>
+              <Link key={quiz.id} href={`/quiz/${quiz.id}`}>
                 <div className="group flex flex-col p-4 bg-card rounded-lg border border-border shadow-sm hover:border-primary/50 hover:shadow-md transition-all cursor-pointer">
                   <div className="flex justify-between items-start mb-2">
                     <div>
