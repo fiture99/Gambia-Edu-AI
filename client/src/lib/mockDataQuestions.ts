@@ -6,90 +6,155 @@ export const MOCK_QUESTIONS_BY_SUBJECT: Record<string, typeof MOCK_QUIZ_QUESTION
     { id: 2, question: "Calculate the area of a circle with radius 7cm (use π = 22/7)", correctAnswer: "154 cm²", points: 3 },
     { id: 3, question: "What is the square root of 144?", correctAnswer: "12", points: 1 },
     { id: 4, question: "Simplify: 2(a + 3b) - 3(a - b)", correctAnswer: "-a + 9b", points: 3 },
-    { id: 5, question: "Find the mean of: 5, 8, 12, 15, 10", correctAnswer: "10", points: 2 }
+    { id: 5, question: "Find the mean of: 5, 8, 12, 15, 10", correctAnswer: "10", points: 2 },
+    { id: 6, question: "What is the value of 5²?", correctAnswer: "25", points: 1 },
+    { id: 7, question: "Solve for y: 2y + 4 = 12", correctAnswer: "y = 4", points: 2 },
+    { id: 8, question: "Calculate the perimeter of a rectangle with length 10cm and width 5cm.", correctAnswer: "30cm", points: 2 },
+    { id: 9, question: "What is 15% of 200?", correctAnswer: "30", points: 2 },
+    { id: 10, question: "Convert 3/4 to a decimal.", correctAnswer: "0.75", points: 1 }
   ],
   "English Language": [
     { id: 1, question: "Identify the verb in this sentence: 'The cat sleeps on the mat.'", correctAnswer: "sleeps", points: 1 },
     { id: 2, question: "What is the past tense of 'run'?", correctAnswer: "ran", points: 1 },
     { id: 3, question: "Choose the correct homophone: 'I ___ the letter yesterday.' (sent/cent)", correctAnswer: "sent", points: 1 },
     { id: 4, question: "What figure of speech is: 'The wind whispered through the trees'?", correctAnswer: "Personification", points: 2 },
-    { id: 5, question: "Correct the sentence: 'She don't like apples.'", correctAnswer: "She doesn't like apples.", points: 2 }
+    { id: 5, question: "Correct the sentence: 'She don't like apples.'", correctAnswer: "She doesn't like apples.", points: 2 },
+    { id: 6, question: "What is a synonym for 'happy'?", correctAnswer: "Joyful / Glad", points: 1 },
+    { id: 7, question: "Identify the noun: 'The blue car is fast.'", correctAnswer: "car", points: 1 },
+    { id: 8, question: "What is the plural of 'child'?", correctAnswer: "children", points: 1 },
+    { id: 9, question: "Write the antonym of 'difficult'.", correctAnswer: "easy", points: 1 },
+    { id: 10, question: "Identify the adjective: 'The tall man walked.'", correctAnswer: "tall", points: 1 }
   ],
   "Biology": [
     { id: 1, question: "What is the powerhouse of the cell?", correctAnswer: "Mitochondria", points: 1 },
     { id: 2, question: "Name the process by which plants make their own food.", correctAnswer: "Photosynthesis", points: 1 },
     { id: 3, question: "Which blood cells carry oxygen?", correctAnswer: "Red blood cells", points: 1 },
     { id: 4, question: "What is the largest organ in the human body?", correctAnswer: "Skin", points: 1 },
-    { id: 5, question: "Define osmosis.", correctAnswer: "Movement of water molecules from high to low concentration through a semi-permeable membrane.", points: 3 }
+    { id: 5, question: "Define osmosis.", correctAnswer: "Movement of water molecules from high to low concentration through a semi-permeable membrane.", points: 3 },
+    { id: 6, question: "What is the basic unit of life?", correctAnswer: "Cell", points: 1 },
+    { id: 7, question: "Name the green pigment in plants.", correctAnswer: "Chlorophyll", points: 1 },
+    { id: 8, question: "What gas do humans exhale?", correctAnswer: "Carbon Dioxide", points: 1 },
+    { id: 9, question: "Which organ pumps blood?", correctAnswer: "Heart", points: 1 },
+    { id: 10, question: "Define habitat.", correctAnswer: "The natural home or environment of an animal, plant, or other organism.", points: 2 }
   ],
   "Chemistry": [
     { id: 1, question: "What is the chemical symbol for Gold?", correctAnswer: "Au", points: 1 },
     { id: 2, question: "What is the pH of pure water?", correctAnswer: "7", points: 1 },
     { id: 3, question: "Name the gas evolved when an acid reacts with a metal.", correctAnswer: "Hydrogen", points: 2 },
     { id: 4, question: "What is the atomic number of Carbon?", correctAnswer: "6", points: 1 },
-    { id: 5, question: "State Boyle's Law.", correctAnswer: "Pressure is inversely proportional to volume at constant temperature.", points: 3 }
+    { id: 5, question: "State Boyle's Law.", correctAnswer: "Pressure is inversely proportional to volume at constant temperature.", points: 3 },
+    { id: 6, question: "What is the symbol for Sodium?", correctAnswer: "Na", points: 1 },
+    { id: 7, question: "What is the chemical formula for water?", correctAnswer: "H2O", points: 1 },
+    { id: 8, question: "Define an atom.", correctAnswer: "The smallest unit of a chemical element.", points: 2 },
+    { id: 9, question: "What is the charge of a proton?", correctAnswer: "Positive", points: 1 },
+    { id: 10, question: "Name the gas necessary for combustion.", correctAnswer: "Oxygen", points: 1 }
   ],
   "Physics": [
     { id: 1, question: "What is the SI unit of Force?", correctAnswer: "Newton (N)", points: 1 },
     { id: 2, question: "Define velocity.", correctAnswer: "Rate of change of displacement with time.", points: 2 },
     { id: 3, question: "State Newton's First Law of Motion.", correctAnswer: "An object remains at rest or uniform motion unless acted upon by an external force.", points: 3 },
     { id: 4, question: "What implies potential energy?", correctAnswer: "Height / Position", points: 1 },
-    { id: 5, question: "Calculate power if work done is 100J in 5s.", correctAnswer: "20 Watts", points: 2 }
+    { id: 5, question: "Calculate power if work done is 100J in 5s.", correctAnswer: "20 Watts", points: 2 },
+    { id: 6, question: "What is the speed of light?", correctAnswer: "3 x 10^8 m/s", points: 1 },
+    { id: 7, question: "Define friction.", correctAnswer: "A force that opposes motion.", points: 2 },
+    { id: 8, question: "What is the unit of current?", correctAnswer: "Ampere", points: 1 },
+    { id: 9, question: "State Ohm's Law.", correctAnswer: "V = IR", points: 2 },
+    { id: 10, question: "What type of lens converges light?", correctAnswer: "Convex lens", points: 1 }
   ],
   "Social Studies": [
     { id: 1, question: "What is the capital of The Gambia?", correctAnswer: "Banjul", points: 1 },
     { id: 2, question: "Name one cash crop grown in The Gambia.", correctAnswer: "Groundnut", points: 1 },
     { id: 3, question: "Who is the head of the nuclear family?", correctAnswer: "Father", points: 1 },
     { id: 4, question: "Define socialization.", correctAnswer: "Process of learning the norms and values of society.", points: 2 },
-    { id: 5, question: "What is the currency of The Gambia?", correctAnswer: "Dalasi", points: 1 }
+    { id: 5, question: "What is the currency of The Gambia?", correctAnswer: "Dalasi", points: 1 },
+    { id: 6, question: "Name a tourist attraction in The Gambia.", correctAnswer: "Kachikally Crocodile Pool", points: 1 },
+    { id: 7, question: "What is the official language of The Gambia?", correctAnswer: "English", points: 1 },
+    { id: 8, question: "Who is the head of a village?", correctAnswer: "Alkalo", points: 1 },
+    { id: 9, question: "Define culture.", correctAnswer: "The way of life of a people.", points: 2 },
+    { id: 10, question: "Name one neighboring country of The Gambia.", correctAnswer: "Senegal", points: 1 }
   ],
   "Economics": [
     { id: 1, question: "Define 'Opportunity Cost'.", correctAnswer: "The value of the next best alternative forgone.", points: 2 },
     { id: 2, question: "What is the basic economic problem?", correctAnswer: "Scarcity", points: 1 },
     { id: 3, question: "Mention one factor of production.", correctAnswer: "Land / Labor / Capital / Entrepreneurship", points: 1 },
     { id: 4, question: "What happens to demand when price increases (ceteris paribus)?", correctAnswer: "Demand decreases", points: 1 },
-    { id: 5, question: "Who is a consumer?", correctAnswer: "An individual who uses goods and services to satisfy wants.", points: 1 }
+    { id: 5, question: "Who is a consumer?", correctAnswer: "An individual who uses goods and services to satisfy wants.", points: 1 },
+    { id: 6, question: "Define supply.", correctAnswer: "The quantity of goods a seller is willing to sell at a given price.", points: 2 },
+    { id: 7, question: "What is a market?", correctAnswer: "A place where buyers and sellers meet to exchange goods.", points: 1 },
+    { id: 8, question: "Define utility.", correctAnswer: "Satisfaction derived from consuming a good.", points: 1 },
+    { id: 9, question: "What is inflation?", correctAnswer: "Persistent increase in general price level.", points: 2 },
+    { id: 10, question: "Name one type of tax.", correctAnswer: "Income tax / VAT", points: 1 }
   ],
   "Geography": [
     { id: 1, question: "What is the largest continent?", correctAnswer: "Asia", points: 1 },
     { id: 2, question: "Name the instrument used to measure rainfall.", correctAnswer: "Rain gauge", points: 1 },
     { id: 3, question: "What causes day and night?", correctAnswer: "Rotation of the earth", points: 1 },
     { id: 4, question: "Which river is the longest in Africa?", correctAnswer: "River Nile", points: 1 },
-    { id: 5, question: "Define 'weather'.", correctAnswer: "Atmospheric conditions of a place over a short period.", points: 2 }
+    { id: 5, question: "Define 'weather'.", correctAnswer: "Atmospheric conditions of a place over a short period.", points: 2 },
+    { id: 6, question: "What is the capital of Senegal?", correctAnswer: "Dakar", points: 1 },
+    { id: 7, question: "Name a type of rock.", correctAnswer: "Igneous / Sedimentary / Metamorphic", points: 1 },
+    { id: 8, question: "What is map reading?", correctAnswer: "Interpreting features on a map.", points: 1 },
+    { id: 9, question: "Define population.", correctAnswer: "Total number of people living in an area.", points: 1 },
+    { id: 10, question: "What is the highest mountain in the world?", correctAnswer: "Mount Everest", points: 1 }
   ],
   "Government": [
     { id: 1, question: "Define Democracy.", correctAnswer: "Government of the people, by the people, for the people.", points: 2 },
     { id: 2, question: "What is the supreme law of the land?", correctAnswer: "The Constitution", points: 1 },
     { id: 3, question: "Name the three arms of government.", correctAnswer: "Executive, Legislature, Judiciary", points: 2 },
     { id: 4, question: "Who is the head of the Executive in The Gambia?", correctAnswer: "The President", points: 1 },
-    { id: 5, question: "What is franchise?", correctAnswer: "The right to vote.", points: 1 }
+    { id: 5, question: "What is franchise?", correctAnswer: "The right to vote.", points: 1 },
+    { id: 6, question: "Define citizen.", correctAnswer: "A legal member of a country.", points: 1 },
+    { id: 7, question: "What is a political party?", correctAnswer: "Group of people seeking to gain political power.", points: 2 },
+    { id: 8, question: "Name one function of the Judiciary.", correctAnswer: "Interpret laws", points: 1 },
+    { id: 9, question: "What is a bill?", correctAnswer: "A proposed law.", points: 1 },
+    { id: 10, question: "Define sovereignty.", correctAnswer: "Supreme power or authority of a state.", points: 2 }
   ],
   "Agric Science": [
     { id: 1, question: "Define Agriculture.", correctAnswer: "Cultivation of crops and rearing of animals for man's use.", points: 2 },
     { id: 2, question: "Name one tool used for digging.", correctAnswer: "Spade / Hoe", points: 1 },
     { id: 3, question: "What is photosynthesis?", correctAnswer: "Process by which plants manufacture food.", points: 1 },
     { id: 4, question: "Mention a breed of cattle.", correctAnswer: "N'dama / Friesian", points: 1 },
-    { id: 5, question: "What is soil erosion?", correctAnswer: "Washing away of topsoil.", points: 1 }
+    { id: 5, question: "What is soil erosion?", correctAnswer: "Washing away of topsoil.", points: 1 },
+    { id: 6, question: "Name a method of irrigation.", correctAnswer: "Drip / Sprinkler", points: 1 },
+    { id: 7, question: "What is a weed?", correctAnswer: "A plant growing where it is not wanted.", points: 1 },
+    { id: 8, question: "Name a pest of maize.", correctAnswer: "Stem borer / Weevil", points: 1 },
+    { id: 9, question: "What is fertilizer?", correctAnswer: "Substance added to soil to improve fertility.", points: 1 },
+    { id: 10, question: "Define mixed farming.", correctAnswer: "Growing crops and rearing animals on the same farm.", points: 2 }
   ],
   "Visual Arts": [
     { id: 1, question: "What are the primary colors?", correctAnswer: "Red, Blue, Yellow", points: 2 },
     { id: 2, question: "Define 'Line'.", correctAnswer: "A point moving in space.", points: 1 },
     { id: 3, question: "Name one shading technique.", correctAnswer: "Hatching / Cross-hatching / Stippling", points: 1 },
     { id: 4, question: "What is a hue?", correctAnswer: "The name of a color.", points: 1 },
-    { id: 5, question: "Who is a sculptor?", correctAnswer: "Artist who makes sculptures.", points: 1 }
+    { id: 5, question: "Who is a sculptor?", correctAnswer: "Artist who makes sculptures.", points: 1 },
+    { id: 6, question: "What are secondary colors?", correctAnswer: "Colors made by mixing two primary colors.", points: 2 },
+    { id: 7, question: "Name a cool color.", correctAnswer: "Blue / Green / Purple", points: 1 },
+    { id: 8, question: "What is texture?", correctAnswer: "The surface quality of an artwork.", points: 1 },
+    { id: 9, question: "Define perspective.", correctAnswer: "Technique to show depth on a flat surface.", points: 2 },
+    { id: 10, question: "What is a portrait?", correctAnswer: "Artwork depicting a person.", points: 1 }
   ],
   "Home Management": [
     { id: 1, question: "What is a balanced diet?", correctAnswer: "Diet containing all food nutrients in right proportions.", points: 2 },
     { id: 2, question: "Name one method of cooking.", correctAnswer: "Boiling / Frying / Baking", points: 1 },
     { id: 3, question: "What is puberty?", correctAnswer: "Period of sexual maturation.", points: 1 },
     { id: 4, question: "Mention a cleaning agent.", correctAnswer: "Soap / Detergent", points: 1 },
-    { id: 5, question: "Why do we preserve food?", correctAnswer: "To prevent spoilage / For future use.", points: 1 }
+    { id: 5, question: "Why do we preserve food?", correctAnswer: "To prevent spoilage / For future use.", points: 1 },
+    { id: 6, question: "What is a recipe?", correctAnswer: "Set of instructions for preparing a dish.", points: 1 },
+    { id: 7, question: "Name a nutrient found in meat.", correctAnswer: "Protein", points: 1 },
+    { id: 8, question: "What is hygiene?", correctAnswer: "Practice of maintaining health and preventing disease.", points: 2 },
+    { id: 9, question: "Define budget.", correctAnswer: "Plan of income and expenditure.", points: 1 },
+    { id: 10, question: "What is a seam?", correctAnswer: "Line where two pieces of fabric are sewn together.", points: 1 }
   ],
   "ICT": [
     { id: 1, question: "What does CPU stand for?", correctAnswer: "Central Processing Unit", points: 1 },
     { id: 2, question: "Is a keyboard an input or output device?", correctAnswer: "Input device", points: 1 },
     { id: 3, question: "What is the brain of the computer?", correctAnswer: "CPU", points: 1 },
     { id: 4, question: "Define 'Hardware'.", correctAnswer: "Physical components of a computer.", points: 1 },
-    { id: 5, question: "Give an example of an Operating System.", correctAnswer: "Windows / Linux / macOS", points: 1 }
+    { id: 5, question: "Give an example of an Operating System.", correctAnswer: "Windows / Linux / macOS", points: 1 },
+    { id: 6, question: "What does RAM stand for?", correctAnswer: "Random Access Memory", points: 1 },
+    { id: 7, question: "What is a virus?", correctAnswer: "Malicious software that damages a computer.", points: 1 },
+    { id: 8, question: "Name an output device.", correctAnswer: "Monitor / Printer", points: 1 },
+    { id: 9, question: "What is the internet?", correctAnswer: "Global network of connected computers.", points: 1 },
+    { id: 10, question: "What does WWW stand for?", correctAnswer: "World Wide Web", points: 1 }
   ]
 };

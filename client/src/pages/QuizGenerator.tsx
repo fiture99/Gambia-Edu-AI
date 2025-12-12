@@ -31,7 +31,7 @@ export default function QuizGenerator() {
       setStep("review");
       toast({
         title: "Quiz Generated Successfully",
-        description: `AI has created 5 questions for ${subject}.`,
+        description: `AI has created 10 questions for ${subject}.`,
       });
     }, 2500);
   };
