@@ -6,27 +6,34 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
-import { Loader2, Sparkles, Save, Trash2, PlusCircle, CheckCircle } from "lucide-react";
+import { Loader2, Sparkles, Save, Trash2, PlusCircle, CheckCircle, Wifi } from "lucide-react";
 import { SUBJECTS, GRADES, MOCK_QUIZ_QUESTIONS } from "@/lib/mockData";
+import { MOCK_QUESTIONS_BY_SUBJECT } from "@/lib/mockDataQuestions";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
 
 export default function QuizGenerator() {
   const [step, setStep] = useState<"config" | "generating" | "review">("config");
+  const [subject, setSubject] = useState(SUBJECTS[0]);
   const [generatedQuestions, setGeneratedQuestions] = useState(MOCK_QUIZ_QUESTIONS);
   const { toast } = useToast();
   const [, setLocation] = useLocation();
 
   const handleGenerate = () => {
     setStep("generating");
-    // Simulate AI delay
+    
+    // Simulate AI delay with "Online" feel
     setTimeout(() => {
+      // Pick questions based on subject, or fallback to generic ones
+      const questions = MOCK_QUESTIONS_BY_SUBJECT[subject] || MOCK_QUESTIONS_BY_SUBJECT["Mathematics"];
+      setGeneratedQuestions(questions);
+      
       setStep("review");
       toast({
-        title: "Quiz Generated!",
-        description: "AI has created 5 questions for you based on the topic.",
+        title: "Quiz Generated Successfully",
+        description: `AI has created 5 questions for ${subject}.`,
       });
-    }, 2000);
+    }, 2500);
   };
 
   const handleSave = () => {
@@ -43,17 +50,22 @@ export default function QuizGenerator() {
       {step === "config" && (
         <Card className="border-border/60 shadow-sm animate-in fade-in slide-in-from-bottom-4">
           <CardHeader>
-            <CardTitle>Quiz Configuration</CardTitle>
+            <CardTitle className="flex items-center gap-2">
+              Quiz Configuration
+              <span className="text-[10px] font-normal px-2 py-0.5 rounded-full bg-green-100 text-green-700 flex items-center gap-1">
+                <Wifi className="h-3 w-3" /> Online
+              </span>
+            </CardTitle>
             <CardDescription>Select the topic and grade level for the AI.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <Label>Subject</Label>
-              <Select defaultValue={SUBJECTS[0]}>
+              <Select value={subject} onValueChange={setSubject}>
                 <SelectTrigger>
                   <SelectValue placeholder="Select subject" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="max-h-[200px]">
                   {SUBJECTS.map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}
                 </SelectContent>
               </Select>
@@ -78,8 +90,8 @@ export default function QuizGenerator() {
             </div>
 
             <div className="pt-4">
-              <Button onClick={handleGenerate} className="w-full h-11 text-base shadow-md">
-                <Sparkles className="mr-2 h-4 w-4" /> Generate Quiz
+              <Button onClick={handleGenerate} className="w-full h-11 text-base shadow-md bg-gradient-to-r from-primary to-primary/90 hover:from-primary/90 hover:to-primary transition-all">
+                <Sparkles className="mr-2 h-4 w-4" /> Generate Quiz with AI
               </Button>
             </div>
           </CardContent>
@@ -92,9 +104,10 @@ export default function QuizGenerator() {
             <div className="absolute inset-0 bg-primary/20 blur-xl rounded-full animate-pulse" />
             <Loader2 className="h-12 w-12 text-primary animate-spin relative z-10" />
           </div>
-          <h3 className="mt-6 text-lg font-semibold">Creating your quiz...</h3>
-          <p className="text-muted-foreground text-center max-w-xs mt-2">
-            Analyzing topic, checking curriculum standards, and formulating questions.
+          <h3 className="mt-6 text-lg font-semibold">Connecting to AI Service...</h3>
+          <p className="text-muted-foreground text-center max-w-xs mt-2 text-sm animate-pulse">
+            Analyzing {subject} curriculum... <br/>
+            Formulating questions...
           </p>
         </div>
       )}
